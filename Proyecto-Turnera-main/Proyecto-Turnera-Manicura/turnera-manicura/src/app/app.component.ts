@@ -5,12 +5,16 @@ import { Component } from '@angular/core';
 // Si tu archivo 'turno.ts' está en 'src/app/model/turno.ts', la importación debe ser relativa al archivo de origen.
 // Asumo que esta importación es incorrecta para el AppComponent, pero la mantengo si 'model' existe aquí.
 import { Turno } from './model/turno';
+import { TurnoComponent } from './component/turno/turno.component';
+import { BookingDialogComponent } from './booking-dialog/booking-dialog.component';
 
 // Decorador @Component: define el componente principal
 @Component({
   selector: 'app-root',                  // Selector para usar este componente en HTML (<app-root></app-root>)
   templateUrl: './app.component.html',   // Archivo HTML asociado
-  styleUrls: ['./app.component.css']     // Archivo CSS asociado
+  styleUrls: ['./app.component.css'],     // Archivo CSS asociado
+standalone: true,
+ imports: [TurnoComponent, BookingDialogComponent], 
 })
 export class AppComponent {
   // Título de la aplicación

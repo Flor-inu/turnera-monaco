@@ -1,10 +1,17 @@
-// Importa platformBrowserDynamic, que permite iniciar la aplicación Angular en el navegador
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { importProvidersFrom, isDevMode } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http'; // O provideHttpClient() en versiones nuevas
+import { ServiceWorkerModule } from '@angular/service-worker';
 
-// Importa el módulo principal de la aplicación
-import { AppModule } from './app/app.module';
-
-// Inicializa la aplicación Angular cargando el módulo principal
-platformBrowserDynamic().bootstrapModule(AppModule)
-  // Captura cualquier error durante el arranque y lo muestra en la consola
-  .catch(err => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [
+    importProvidersFrom(
+      HttpClientModule, 
+     ServiceWorkerModule.register('ngsw-worker.js', {
+        enabled: !isDevMode(),
+        registrationStrategy: 'registerWhenStable:30000'
+      })
+    )
+  ]
+}).catch(err => console.error(err));

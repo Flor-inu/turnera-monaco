@@ -1,9 +1,19 @@
 import { Component, OnInit } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
+
+// 🟢 FIXED: Removed Angular Material imports to prevent "not statically analyzable" errors
+// using standard HTML/CSS instead.
+
 import { Turno } from '../../model/turno';
 
 @Component({
   selector: 'app-turno',
+  standalone: true, 
+  imports: [
+    CommonModule, 
+    FormsModule
+  ],
   templateUrl: './turno.component.html',
   styleUrls: ['./turno.component.css']
 })
@@ -33,20 +43,18 @@ export class TurnoComponent implements OnInit {
   horas: string[] = Array.from({ length: 12 }, (_, i) => String(i + 9).padStart(2, '0'));
   minutos: string[] = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'));
 
-  fechaMinima: string = ''; // Para el input date
-  errorFecha: string = '';   // Mensaje de error
+  fechaMinima: string = ''; 
+  errorFecha: string = ''; 
 
   constructor() {}
 
   ngOnInit(): void {
-    // Configurar la fecha mínima para el input
     const fechaHoy = new Date();
     const yyyy = fechaHoy.getFullYear();
     const mm = String(fechaHoy.getMonth() + 1).padStart(2, '0');
     const dd = String(fechaHoy.getDate()).padStart(2, '0');
     this.fechaMinima = `${yyyy}-${mm}-${dd}`;
 
-    // Cargar turnos guardados en localStorage
     const turnosGuardados = localStorage.getItem('turnos');
     if (turnosGuardados) {
       this.turnos = JSON.parse(turnosGuardados);
@@ -57,11 +65,9 @@ export class TurnoComponent implements OnInit {
       event.preventDefault();
       this.deferredPrompt = event;
       this.instalarDisponible = true;
-      console.log('Evento de instalación detectado ✅');
     });
 
     window.addEventListener('appinstalled', () => {
-      console.log('Aplicación instalada ✅');
       this.deferredPrompt = null;
       this.instalarDisponible = false;
     });
@@ -70,7 +76,7 @@ export class TurnoComponent implements OnInit {
   abrirModal(serviceName: string): void {
     this.servicioSeleccionado = serviceName;
     this.showModal = true;
-    this.errorFecha = ''; // Limpiar error al abrir modal
+    this.errorFecha = ''; 
   }
 
   closeModal(): void {
@@ -99,12 +105,10 @@ export class TurnoComponent implements OnInit {
   reservarTurno(form: NgForm): void {
     if (form.invalid) return;
 
-    // Validar fecha antes de guardar
     if (!this.validarFecha(form.value.fecha)) return;
 
     const horaCompleta = `${form.value.hora}:${form.value.minutos}`;
 
-    // Bloqueo de turnos superpuestos
     const turnoExistente = this.turnos.find(t =>
       t.fecha === form.value.fecha &&
       t.hora === horaCompleta &&
@@ -129,7 +133,6 @@ export class TurnoComponent implements OnInit {
     };
 
     this.turnos.push(nuevoTurno);
-    // Guardar en localStorage
     localStorage.setItem('turnos', JSON.stringify(this.turnos));
 
     this.closeModal();
@@ -155,14 +158,8 @@ export class TurnoComponent implements OnInit {
       alert('La instalación no está disponible en este momento.');
       return;
     }
-
     this.deferredPrompt.prompt();
     this.deferredPrompt.userChoice.then((choiceResult: any) => {
-      if (choiceResult.outcome === 'accepted') {
-        console.log('El usuario aceptó instalar la app');
-      } else {
-        console.log('El usuario canceló la instalación');
-      }
       this.deferredPrompt = null;
       this.instalarDisponible = false;
     });

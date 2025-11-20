@@ -1,44 +1,38 @@
-<!-- Contenedor Principal: Fixed para cubrir toda la pantalla, z-index alto -->
+<!-- Contenedor Principal -->
 <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-gray-900/60 backdrop-blur-sm p-4 transition-all">
 
-  <!-- Tarjeta del Modal: Diseño limpio, sombra suave y bordes redondeados -->
+  <!-- Modal -->
   <div class="relative w-full max-w-md transform rounded-xl bg-white shadow-2xl transition-all">
-    
-    <!-- Encabezado: Color distintivo para separar el título del contenido -->
+
+    <!-- Header -->
     <div class="border-b border-gray-100 bg-indigo-600 px-6 py-4 rounded-t-xl">
-      <h2 class="text-xl font-bold text-white">
-        Reservar Turno
-      </h2>
+      <h2 class="text-xl font-bold text-white">Reservar Turno</h2>
       <p class="text-indigo-100 text-sm mt-1">
         Servicio: <span class="font-semibold">{{ turno.servicio }}</span>
       </p>
     </div>
 
-    <!-- Cuerpo del Formulario -->
+    <!-- Body -->
     <div class="px-6 py-6">
-      <!-- form: Usamos ngForm para manejar validaciones de manera nativa -->
       <form #bookingForm="ngForm" (ngSubmit)="bookingForm.form.valid && submit()" novalidate>
         
         <div class="space-y-4">
-          
-          <!-- Fila: Nombre y Apellido (Grid en pantallas grandes) -->
+
+          <!-- Nombre + Apellido -->
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
             <!-- Nombre -->
             <div>
-              <label for="nombre" class="mb-1 block text-sm font-medium text-gray-700">Nombre</label>
+              <label class="mb-1 block text-sm font-medium text-gray-700">Nombre</label>
               <input 
-                type="text" 
-                id="nombre" 
+                type="text"
                 name="nombre"
-                [(ngModel)]="turno.nombre" 
+                [(ngModel)]="turno.nombre"
                 required
                 minlength="2"
                 #nombre="ngModel"
-                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all"
-                [class.border-red-500]="nombre.invalid && (nombre.dirty || nombre.touched)"
-                placeholder="Tu nombre"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2"
               />
-              <!-- Mensaje de Error -->
               <div *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)" class="mt-1 text-xs text-red-500">
                 El nombre es requerido.
               </div>
@@ -46,101 +40,80 @@
 
             <!-- Apellido -->
             <div>
-              <label for="apellido" class="mb-1 block text-sm font-medium text-gray-700">Apellido</label>
-              <input 
-                type="text" 
-                id="apellido" 
+              <label class="mb-1 block text-sm font-medium text-gray-700">Apellido</label>
+              <input
+                type="text"
                 name="apellido"
-                [(ngModel)]="turno.apellido" 
+                [(ngModel)]="turno.apellido"
                 required
                 #apellido="ngModel"
-                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all"
-                [class.border-red-500]="apellido.invalid && (apellido.dirty || apellido.touched)"
-                placeholder="Tu apellido"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2"
               />
             </div>
+
           </div>
 
-          <!-- Teléfono (Agregado para coincidir con el Backend) -->
+          <!-- Teléfono -->
           <div>
-            <label for="telefono" class="mb-1 block text-sm font-medium text-gray-700">Teléfono</label>
+            <label class="mb-1 block text-sm font-medium text-gray-700">Teléfono</label>
             <input 
-              type="tel" 
-              id="telefono" 
+              type="tel"
               name="telefono"
-              [(ngModel)]="turno.telefono" 
+              [(ngModel)]="turno.telefono"
               required
               pattern="[0-9\-\+\s]+"
               #telefono="ngModel"
-              class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all"
+              class="w-full rounded-lg border border-gray-300 px-3 py-2"
               placeholder="Ej: 11 1234 5678"
             />
-             <div *ngIf="telefono.invalid && (telefono.dirty || telefono.touched)" class="mt-1 text-xs text-red-500">
-                Ingresa un teléfono válido.
-              </div>
+            <div *ngIf="telefono.invalid && (telefono.dirty || telefono.touched)" class="mt-1 text-xs text-red-500">
+              Ingresa un teléfono válido.
+            </div>
           </div>
 
-        <!-- Fecha + Hora juntos -->
-<div>
-  <label for="fechaHora" class="mb-1 block text-sm font-medium text-gray-700">
-    Fecha y Hora del Turno
-  </label>
-
-  <input 
-    type="datetime-local"
-    id="fechaHora"
-    name="fechaHora"
-    [(ngModel)]="turno.fechaHora"
-    required
-    #fechaHora="ngModel"
-    step="1800"  
-    class="w-full rounded-xl border border-gray-300 px-4 py-3 
-           bg-white text-gray-900 shadow-sm
-           focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 
-           transition-all outline-none hover:border-gray-400"
-  />
-</div>
-
-
-          <!-- Con Quién (Profesional) -->
+          <!-- Fecha + Hora -->
           <div>
-            <label for="conQuien" class="mb-1 block text-sm font-medium text-gray-700">Especialista</label>
+            <label class="mb-1 block text-sm font-medium text-gray-700">Fecha y Hora del Turno</label>
+            <input
+              type="datetime-local"
+              name="fechaHora"
+              [(ngModel)]="turno.fechaHora"
+              required
+              #fechaHora="ngModel"
+              step="1800"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 bg-white text-gray-900 shadow-sm"
+            />
+          </div>
+
+          <!-- Especialista -->
+          <div>
+            <label class="mb-1 block text-sm font-medium text-gray-700">Especialista</label>
             <div class="relative">
-                <!-- Icono visual opcional -->
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                    <span class="text-gray-400">👤</span>
-                </div>
-                <input 
-                  type="text" 
-                  id="conQuien" 
-                  name="conQuien"
-                  [(ngModel)]="turno.conQuien" 
-                  class="block w-full rounded-lg border border-gray-300 pl-10 p-2.5 text-sm text-gray-900 focus:border-indigo-500 focus:ring-indigo-500" 
-                  placeholder="¿Prefieres a alguien en particular?"
-                />
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                👤
+              </div>
+              <input
+                type="text"
+                name="conQuien"
+                [(ngModel)]="turno.conQuien"
+                class="block w-full rounded-lg border border-gray-300 pl-10 p-2.5"
+                placeholder="Profesional"
+              />
             </div>
           </div>
 
         </div>
 
-        <!-- Botones de Acción -->
+        <!-- Botones -->
         <div class="mt-8 flex items-center justify-end gap-3">
-          <!-- Botón Cancelar -->
-          <button 
-            type="button" 
-            (click)="close.emit()" 
-            class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-          >
+          <button type="button" (click)="close.emit()" class="rounded-lg border px-4 py-2 text-gray-700">
             Cancelar
           </button>
 
-          <!-- Botón Confirmar (Deshabilitado si el formulario es inválido) -->
           <button 
-            type="submit" 
+            type="submit"
             [disabled]="!bookingForm.form.valid"
-            [class.opacity-50]="!bookingForm.form.valid"
-            [class.cursor-not-allowed]="!bookingForm.form.valid"
-            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 shadow-md transition-colors"
+            class="rounded-lg bg-indigo-600 px-4 py-2 text-white shadow-md"
           >
             Confirmar Reserva
           </button>
