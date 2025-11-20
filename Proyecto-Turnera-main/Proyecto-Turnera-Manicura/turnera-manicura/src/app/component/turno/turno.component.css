@@ -241,13 +241,23 @@ button.mt-2:hover {
     gap: 10px;
 }
 
-.modal-content input,
-.modal-content select {
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+.modal-content .mat-form-field {
+    width: 100%;
+}
+
+.modal-content .mat-input-element {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    border-radius: 0;
+    padding: 10px 0;
     font-family: 'Nunito', sans-serif;
     outline: none;
+}
+
+.hora-selectores {
+    display: flex;
+    gap: 10px;
 }
 
 .modal-content button[type="submit"] {

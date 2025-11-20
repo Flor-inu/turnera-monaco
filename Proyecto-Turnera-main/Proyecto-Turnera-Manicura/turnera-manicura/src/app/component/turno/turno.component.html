@@ -62,26 +62,46 @@
     <h3>Reservar turno para {{ servicioSeleccionado }}</h3>
 
     <form #formTurno="ngForm" (ngSubmit)="reservarTurno(formTurno)">
-      <input type="text" name="nombre" ngModel placeholder="Nombre" required>
-      <input type="text" name="apellido" ngModel placeholder="Apellido" required>
-      <input type="date" name="fecha" ngModel required>
+      <mat-form-field>
+        <mat-label>Nombre</mat-label>
+        <input matInput type="text" name="nombre" ngModel required>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Apellido</mat-label>
+        <input matInput type="text" name="apellido" ngModel required>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Fecha</mat-label>
+        <input matInput type="date" name="fecha" ngModel required>
+      </mat-form-field>
 
       <div class="hora-selectores">
-        <select name="hora" ngModel required size="5">
-          <option value="">Hora</option>
-          <option *ngFor="let h of horas" [value]="h">{{ h }}</option>
-        </select>
+        <mat-form-field>
+          <mat-label>Hora</mat-label>
+          <select matNativeControl name="hora" ngModel required>
+            <option value=""></option>
+            <option *ngFor="let h of horas" [value]="h">{{ h }}</option>
+          </select>
+        </mat-form-field>
 
-        <select name="minutos" ngModel required size="5">
-          <option value="">Min</option>
-          <option *ngFor="let m of minutos" [value]="m">{{ m }}</option>
-        </select>
+        <mat-form-field>
+          <mat-label>Minutos</mat-label>
+          <select matNativeControl name="minutos" ngModel required>
+            <option value=""></option>
+            <option *ngFor="let m of minutos" [value]="m">{{ m }}</option>
+          </select>
+        </mat-form-field>
       </div>
 
-      <select name="conQuien" ngModel required>
-        <option value="">Selecciona profesional</option>
-        <option value="Florencia">Florencia</option>
-      </select>
+      <mat-form-field>
+        <mat-label>Selecciona profesional</mat-label>
+        <select matNativeControl name="conQuien" ngModel required>
+          <option value=""></option>
+          <option value="Florencia">Florencia</option>
+        </select>
+      </mat-form-field>
 
       <button type="submit" [disabled]="!formTurno.form.valid">Confirmar</button>
     </form>
